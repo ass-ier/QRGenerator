@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Test</title>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+</head>
+<body>
+    <h1>QR Code Test</h1>
+    <canvas id="qr-canvas"></canvas>
+    
+    <script>
+        // Simple test to verify QR generation works
+        const canvas = document.getElementById('qr-canvas');
+        
+        QRCode.toCanvas(canvas, 'https://github.com', {
+            width: 200,
+            margin: 2,
+            color: {
+                dark: '#000000',
+                light: '#ffffff'
+            }
+        }, function (error) {
+            if (error) {
+                console.error('QR generation failed:', error);
+                document.body.innerHTML += '<p style="color: red;">QR generation failed</p>';
+            } else {
+                console.log('QR generation successful!');
+                document.body.innerHTML += '<p style="color: green;">QR generation successful!</p>';
+            }
+        });
+    </script>
+</body>
+</html>

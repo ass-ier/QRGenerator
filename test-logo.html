@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logo Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-area { margin: 20px 0; }
+        canvas { border: 1px solid #ccc; margin: 10px; }
+    </style>
+</head>
+<body>
+    <h1>QR Code Logo Integration Test</h1>
+    
+    <div class="test-area">
+        <h2>Test 1: Basic QR Code</h2>
+        <canvas id="qr1" width="200" height="200"></canvas>
+        <p>Basic QR code without logo</p>
+    </div>
+    
+    <div class="test-area">
+        <h2>Test 2: QR Code with Logo Overlay</h2>
+        <canvas id="qr2" width="200" height="200"></canvas>
+        <p>QR code with simulated logo (white circle in center)</p>
+    </div>
+    
+    <div class="test-area">
+        <h2>Instructions for Testing Logo Feature:</h2>
+        <ol>
+            <li>Open the main application at <a href="http://localhost:5173" target="_blank">http://localhost:5173</a></li>
+            <li>Enter some text (e.g., "https://github.com")</li>
+            <li>Upload a small logo image (PNG/JPG)</li>
+            <li>Adjust logo size to 15-20%</li>
+            <li>Try both square and circle logo shapes</li>
+            <li>Verify the logo appears centered in the QR code</li>
+            <li>Test scanning with a QR code reader app</li>
+        </ol>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script>
+        // Test 1: Basic QR
+        const canvas1 = document.getElementById('qr1');
+        QRCode.toCanvas(canvas1, 'https://github.com', {
+            width: 200,
+            margin: 2,
+            color: { dark: '#000000', light: '#ffffff' }
+        });
+
+        // Test 2: QR with simulated logo area
+        const canvas2 = document.getElementById('qr2');
+        QRCode.toCanvas(canvas2, 'https://github.com', {
+            width: 200,
+            margin: 2,
+            color: { dark: '#000000', light: '#ffffff' }
+        }, function(error) {
+            if (!error) {
+                // Add a white circle in the center to simulate logo area
+                const ctx = canvas2.getContext('2d');
+                const centerX = canvas2.width / 2;
+                const centerY = canvas2.height / 2;
+                const radius = 20;
+                
+                ctx.fillStyle = 'white';
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, radius + 4, 0, 2 * Math.PI);
+                ctx.fill();
+                
+                ctx.fillStyle = '#4285f4';
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+                ctx.fill();
+                
+                ctx.fillStyle = 'white';
+                ctx.font = '12px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('LOGO', centerX, centerY + 4);
+            }
+        });
+    </script>
+</body>
+</html>
